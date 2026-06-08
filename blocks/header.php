@@ -35,10 +35,10 @@ $navLinks = [
   <ul>
     <?php foreach ($navLinks as $href => $label): ?>
       <?php $active = ($currentPage === $href) ? 'active' : ''; ?>
-      <li><a href="/LB_10/<?php echo $href; ?>" class="<?php echo $active; ?>"><?php echo $label; ?></a></li>
+      <li><a href="/LB_10_PHP/<?php echo $href; ?>" class="<?php echo $active; ?>"><?php echo $label; ?></a></li>
     <?php endforeach; ?>
     <li>
-      <a href="/LB_10/admin/index.php" class="<?php echo (strpos($currentPage, 'admin') !== false) ? 'active' : ''; ?>">
+      <a href="/LB_10_PHP/admin/index.php" class="<?php echo (strpos($currentPage, 'admin') !== false) ? 'active' : ''; ?>">
         Адмін
         <?php if (isAdminLoggedIn()): ?>
           <span class="admin-badge">●</span>
