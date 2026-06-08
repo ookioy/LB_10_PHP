@@ -55,7 +55,7 @@ require 'blocks/header.php';
       <tr>
         <td>
           <?php if ($f['file_type'] === 'image'): ?>
-            <img src="/LB_10/uploads/images/<?php echo htmlspecialchars($f['stored_name']); ?>"
+            <img src="../uploads/images/<?php echo htmlspecialchars($f['stored_name']); ?>"
                  style="width:60px;height:50px;object-fit:cover;border-radius:2px;">
           <?php else: ?>
             <span style="font-size:1.8rem;">📄</span>

@@ -34,9 +34,9 @@ require 'blocks/header.php';
   <div class="card">
     <p class="section-title">Швидкі дії</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <a href="/LB_10/admin/upload.php"   class="btn btn-primary">+ Завантажити файл</a>
-      <a href="/LB_10/admin/quotes.php"   class="btn btn-outline">+ Додати цитату</a>
-      <a href="/LB_10/admin/comments.php" class="btn btn-outline">Модерація коментарів</a>
+      <a href="upload.php"   class="btn btn-primary">+ Завантажити файл</a>
+      <a href="quotes.php"   class="btn btn-outline">+ Додати цитату</a>
+      <a href="comments.php" class="btn btn-outline">Модерація коментарів</a>
     </div>
   </div>
 

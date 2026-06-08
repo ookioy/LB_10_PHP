@@ -25,14 +25,14 @@ require 'blocks/header.php';
         <p class="text-dim" style="font-size:1.1rem;">Галерея поки що порожня.</p>
         <p class="text-dim mt-8" style="font-size:.9rem;">Адміністратор ще не завантажив жодного фото.</p>
         <?php if (isAdminLoggedIn()): ?>
-          <a href="/LB_10/admin/upload.php" class="btn btn-primary mt-16">Завантажити фото</a>
+          <a href="admin/upload.php" class="btn btn-primary mt-16">Завантажити фото</a>
         <?php endif; ?>
       </div>
     <?php else: ?>
       <div class="gallery-grid">
         <?php foreach ($images as $img): ?>
         <div class="gallery-item">
-          <img src="/LB_10/uploads/images/<?php echo htmlspecialchars($img['stored_name']); ?>"
+          <img src="uploads/images/<?php echo htmlspecialchars($img['stored_name']); ?>"
                alt="<?php echo htmlspecialchars($img['caption'] ?? ''); ?>"
                loading="lazy">
           <?php if ($img['caption']): ?>

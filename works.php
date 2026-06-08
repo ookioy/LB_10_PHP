@@ -88,7 +88,7 @@ require 'blocks/header.php';
         <p style="font-family:var(--font-label);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Документ</p>
         <p style="font-weight:600;margin-bottom:4px;"><?php echo htmlspecialchars($t['caption'] ?: $t['original_name']); ?></p>
         <p class="text-dim" style="font-size:.85rem;"><?php echo htmlspecialchars($t['original_name']); ?></p>
-        <a href="/LB_10/uploads/texts/<?php echo htmlspecialchars($t['stored_name']); ?>" target="_blank" class="btn btn-outline mt-16" style="font-size:.7rem;padding:6px 14px;">Відкрити</a>
+        <a href="uploads/texts/<?php echo htmlspecialchars($t['stored_name']); ?>" target="_blank" class="btn btn-outline mt-16" style="font-size:.7rem;padding:6px 14px;">Відкрити</a>
       </div>
       <?php endforeach; ?>
     </div>

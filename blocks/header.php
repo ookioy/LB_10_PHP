@@ -1,13 +1,17 @@
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
 
+// Визначаємо корінь сайту динамічно
+$isAdminPage = strpos($_SERVER['PHP_SELF'], '/admin/') !== false;
+$root        = $isAdminPage ? '../' : '';
+
 $navLinks = [
-    'index.php'           => 'Головна',
-    'biography.php'       => 'Біографія',
-    'works.php'           => 'Твори',
-    'quotes.php'          => 'Цитати',
-    'gallery.php'         => 'Галерея',
-    'comments.php'        => 'Коментарі',
+    'index.php'     => 'Головна',
+    'biography.php' => 'Біографія',
+    'works.php'     => 'Твори',
+    'quotes.php'    => 'Цитати',
+    'gallery.php'   => 'Галерея',
+    'comments.php'  => 'Коментарі',
 ];
 ?>
 <!DOCTYPE html>
@@ -16,7 +20,7 @@ $navLinks = [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo htmlspecialchars($pageTitle ?? 'Дмитро Донцов'); ?> | Дмитро Донцов</title>
-  <link rel="stylesheet" href="/LB_10_PHP/style.css">
+  <link rel="stylesheet" href="<?php echo $root; ?>style.css">
 </head>
 <body>
 
@@ -35,10 +39,10 @@ $navLinks = [
   <ul>
     <?php foreach ($navLinks as $href => $label): ?>
       <?php $active = ($currentPage === $href) ? 'active' : ''; ?>
-      <li><a href="/LB_10_PHP/<?php echo $href; ?>" class="<?php echo $active; ?>"><?php echo $label; ?></a></li>
+      <li><a href="<?php echo $root . $href; ?>" class="<?php echo $active; ?>"><?php echo $label; ?></a></li>
     <?php endforeach; ?>
     <li>
-      <a href="/LB_10_PHP/admin/index.php" class="<?php echo (strpos($currentPage, 'admin') !== false) ? 'active' : ''; ?>">
+      <a href="<?php echo $root; ?>admin/index.php" class="<?php echo $isAdminPage ? 'active' : ''; ?>">
         Адмін
         <?php if (isAdminLoggedIn()): ?>
           <span class="admin-badge">●</span>

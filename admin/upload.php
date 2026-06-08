@@ -1,56 +1,60 @@
 <?php
 require_once '../logic/db.php';
 require_once '../logic/auth.php';
-require_once '../logic/upload.php';
 requireAdmin();
 
-$pageTitle = 'Завантаження файлів';
-$msg = '';
+$pageTitle = 'Дашборд';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['upload_file'])) {
-    $caption = trim($_POST['caption'] ?? '');
-    $result  = handleFileUpload($mysqli, $_FILES['upload_file'], $caption, $_SESSION['admin_username']);
-    $class   = $result['ok'] ? 'msg-success' : 'msg-error';
-    $msg     = '<div class="msg ' . $class . '">' . $result['msg'] . '</div>';
-}
+$stats = [
+    'Цитат'          => $mysqli->query("SELECT COUNT(*) FROM quotes")->fetch_row()[0] ?? 0,
+    'Творів'         => $mysqli->query("SELECT COUNT(*) FROM works")->fetch_row()[0] ?? 0,
+    'Фото'           => $mysqli->query("SELECT COUNT(*) FROM media_files WHERE file_type='image'")->fetch_row()[0] ?? 0,
+    'Документів'     => $mysqli->query("SELECT COUNT(*) FROM media_files WHERE file_type='text'")->fetch_row()[0] ?? 0,
+    'Коментарів'     => $mysqli->query("SELECT COUNT(*) FROM comments")->fetch_row()[0] ?? 0,
+    'На модерації'   => $mysqli->query("SELECT COUNT(*) FROM comments WHERE approved=0")->fetch_row()[0] ?? 0,
+];
+
+$recentMedia = [];
+$res = $mysqli->query("SELECT original_name, file_type, caption, uploaded_at FROM media_files ORDER BY uploaded_at DESC LIMIT 5");
+if ($res) { while ($r = $res->fetch_assoc()) $recentMedia[] = $r; }
 
 require 'blocks/header.php';
 ?>
 
-<?php echo $msg; ?>
+<div class="stat-strip" style="margin-bottom:32px;">
+  <?php foreach ($stats as $label => $val): ?>
+  <div class="stat-item">
+    <div class="stat-number"><?php echo $val; ?></div>
+    <div class="stat-label"><?php echo $label; ?></div>
+  </div>
+  <?php endforeach; ?>
+</div>
 
-<p class="text-dim" style="margin-bottom:24px;">Завантажуйте фотографії (JPEG, PNG, GIF, WebP) або текстові документи (TXT, PDF). Файли будуть збережені на сервері та відображатимуться у галереї або розділі творів.</p>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
-
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
   <div class="card">
-    <p class="section-title">Завантажити файл</p>
-    <form method="POST" enctype="multipart/form-data">
-      <div class="form-group">
-        <label>Файл (зображення або текст)</label>
-        <input type="file" name="upload_file" accept="image/*,.txt,.pdf" required>
-        <p style="font-size:.8rem;color:var(--text-dim);margin-top:4px;">Дозволені формати: JPEG, PNG, GIF, WebP, TXT, PDF</p>
-      </div>
-      <div class="form-group">
-        <label>Підпис / назва файлу</label>
-        <input type="text" name="caption" maxlength="500" placeholder="Наприклад: Портрет Дмитра Донцова, 1930 р.">
-      </div>
-      <button type="submit" class="btn btn-primary">Завантажити</button>
-    </form>
+    <p class="section-title">Швидкі дії</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="upload.php"   class="btn btn-primary">+ Завантажити файл</a>
+      <a href="quotes.php"   class="btn btn-outline">+ Додати цитату</a>
+      <a href="comments.php" class="btn btn-outline">Модерація коментарів</a>
+    </div>
   </div>
 
   <div class="card">
-    <p class="section-title">Правила завантаження</p>
-    <ul style="list-style:none;font-size:.9rem;color:var(--text-dim);line-height:2.2;">
-      <li>✦ Зображення відображаються у галереї</li>
-      <li>✦ Текстові файли — у розділі «Твори»</li>
-      <li>✦ Максимальний розмір: 5 МБ</li>
-      <li>✦ Назвіть файл зрозуміло для відвідувачів</li>
-    </ul>
-    <hr class="divider">
-    <a href="/LB_10/admin/media.php" class="btn btn-outline">Переглянути всі файли</a>
+    <p class="section-title">Останні завантаження</p>
+    <?php if (empty($recentMedia)): ?>
+      <p class="text-dim">Немає файлів.</p>
+    <?php else: ?>
+      <ul style="list-style:none;font-size:.9rem;">
+        <?php foreach ($recentMedia as $m): ?>
+        <li style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;">
+          <span><?php echo htmlspecialchars($m['original_name']); ?></span>
+          <span class="text-dim" style="font-size:.78rem;"><?php echo $m['file_type']; ?></span>
+        </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
   </div>
-
 </div>
 
 <?php require 'blocks/footer.php'; ?>

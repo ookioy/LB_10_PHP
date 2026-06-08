@@ -42,7 +42,7 @@ require 'blocks/header.php';
           if (!empty($recentImages)) { $heroImg = $recentImages[0]; }
           if ($heroImg):
           ?>
-            <img src="/LB_10/uploads/images/<?php echo htmlspecialchars($heroImg['stored_name']); ?>" alt="Дмитро Донцов">
+            <img src="uploads/images/<?php echo htmlspecialchars($heroImg['stored_name']); ?>" alt="Дмитро Донцов">
           <?php else: ?>
             <div style="width:100%;height:320px;background:var(--bg3);display:flex;align-items:center;justify-content:center;">
               <span style="font-family:var(--font-head);font-size:5rem;color:var(--gold-dim);">ДД</span>

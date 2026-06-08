@@ -14,7 +14,7 @@ $adminNav = [
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo htmlspecialchars($pageTitle ?? 'Адмін'); ?> | Адмін — Дмитро Донцов</title>
-  <link rel="stylesheet" href="/LB_10/style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
@@ -26,8 +26,8 @@ $adminNav = [
       <div class="subtitle">Сайт: Дмитро Донцов · <?php echo htmlspecialchars($_SESSION['admin_username'] ?? ''); ?></div>
     </div>
     <div style="margin-left:auto;display:flex;gap:12px;align-items:center;">
-      <a href="/LB_10/index.php" class="btn btn-outline" style="font-size:.7rem;padding:6px 14px;">← Сайт</a>
-      <a href="/LB_10/admin/logout.php" class="btn btn-danger" style="font-size:.7rem;padding:6px 14px;">Вийти</a>
+      <a href="../index.php" class="btn btn-outline" style="font-size:.7rem;padding:6px 14px;">← Сайт</a>
+      <a href="../admin/logout.php" class="btn btn-danger" style="font-size:.7rem;padding:6px 14px;">Вийти</a>
     </div>
   </div>
 </header>
@@ -38,7 +38,7 @@ $adminNav = [
       <p style="font-family:var(--font-label);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;">Навігація</p>
       <ul>
         <?php foreach ($adminNav as $href => $label): ?>
-          <li><a href="/LB_10/admin/<?php echo $href; ?>" class="<?php echo $currentAdmin===$href?'active':''; ?>"><?php echo $label; ?></a></li>
+          <li><a href="<?php echo $href; ?>" class="<?php echo $currentAdmin===$href?'active':''; ?>"><?php echo $label; ?></a></li>
         <?php endforeach; ?>
       </ul>
     </aside>

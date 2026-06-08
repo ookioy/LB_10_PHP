@@ -3,7 +3,7 @@ require_once '../logic/db.php';
 require_once '../logic/auth.php';
 
 if (isAdminLoggedIn()) {
-    header('Location: /LB_10/admin/index.php');
+    header('Location: index.php');
     exit;
 }
 
@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = trim($_POST['username'] ?? '');
     $pass = $_POST['password'] ?? '';
     if (loginAdmin($mysqli, $user, $pass)) {
-        header('Location: /LB_10/admin/index.php');
+        header('Location: index.php');
         exit;
     }
     $error = 'Невірний логін або пароль.';
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вхід в адмін-панель | Дмитро Донцов</title>
-  <link rel="stylesheet" href="/LB_10/style.css">
+  <link rel="stylesheet" href="../style.css">
   <style>
     body { display:flex; align-items:center; justify-content:center; min-height:100vh; }
     .login-box {
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <button type="submit" class="btn btn-primary" style="width:100%;">Увійти</button>
     </form>
 
-    <a class="login-back" href="/LB_10/index.php">← На головну</a>
+    <a class="login-back" href="../index.php">← На головну</a>
   </div>
 </body>
 </html>

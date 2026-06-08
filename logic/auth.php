@@ -7,7 +7,10 @@ function isAdminLoggedIn(): bool {
 
 function requireAdmin(): void {
     if (!isAdminLoggedIn()) {
-        header('Location: /LB_10/admin/login.php');
+        // Відносний шлях — працює незалежно від назви папки
+        $depth = substr_count($_SERVER['PHP_SELF'], '/') - 1;
+        $back  = str_repeat('../', $depth - 1);
+        header('Location: ' . $back . 'admin/login.php');
         exit;
     }
 }
